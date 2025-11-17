@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthConnect - Book Your Doctor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Welcome to <span>HealthConnect</span></h1>
+            <p>Your trusted platform to book appointments with qualified doctors — anytime, anywhere.</p>
+            <a href="#doctors" class="cta-btn">Book an Appointment</a>
+        </div>
+    </header>
+
+    <section class="about">
+        <h2>Why Choose HealthConnect?</h2>
+        <p>We connect you directly with certified healthcare professionals who care about your well-being. 
+        Whether you need a general consultation, dental care, physiotherapy, or an eye exam, we’ve got you covered!</p>
+    </section>
+
+    <section id="doctors" class="doctor-list">
+        <h2>Meet Our Doctors</h2>
+         <p>Select a doctor you’d like to book an appointment with:</p>
+        <div class="doctor-grid">
+            <div class="doctor-card" data-doctor="drMoyo">
+                <img src="images/premium_photo.jpeg" alt="Dr. L. Moyo">
+                <h3>Dr. L. Moyo</h3>
+                <p><strong>Specialization:</strong> General Practitioner</p>
+                <p><strong>Experience:</strong> 10 years</p>
+                <p><strong>Email:</strong> moyo@healthconnect.co.za</p>
+                <button class="btn-book" onclick="selectDoctor('Dr. L. Moyo', 'General Practitioner')">Book Appointment</button>
+            </div>
+
+            <div class="doctor-card" data-doctor="drNaidoo">
+                <img src="images/portait.jpg" alt="Dr. P. Naidoo">
+                <h3>Dr. P. Naidoo</h3>
+                <p><strong>Specialization:</strong> Dentist</p>
+                <p><strong>Experience:</strong> 8 years</p>
+                <p><strong>Email:</strong> naidoo@healthconnect.co.za</p>
+                <button class="btn-book" onclick="selectDoctor('Dr. P. Naidoo', 'Dentist')">Book Appointment</button>
+            </div>
+
+            <div class="doctor-card" data-doctor="drKhumalo">
+                <img src="images/istockphoto.jpg" alt="Dr. S. Khumalo">
+                <h3>Dr. S. Khumalo</h3>
+                <p><strong>Specialization:</strong> Physiotherapist</p>
+                <p><strong>Experience:</strong> 7 years</p>
+                <p><strong>Email:</strong> khumalo@healthconnect.co.za</p>
+                <button class="btn-book" onclick="selectDoctor('Dr. S. Khumalo', 'Physiotherapist')">Book Appointment</button>
+            </div>
+
+            <div class="doctor-card" data-doctor="drNgobeni">
+                <img src="images/depositphotos_.jpg" alt="Dr. A. Ngobeni">
+                <h3>Dr. A. Ngobeni</h3>
+                <p><strong>Specialization:</strong> Optometrist</p>
+                <p><strong>Experience:</strong> 12 years</p>
+                <p><strong>Email:</strong> ngobeni@healthconnect.co.za</p>
+                <button class="btn-book" onclick="selectDoctor('Dr. A. Ngobeni', 'Optometrist')">Book Appointment</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>HealthConnect</h3>
+                <p>Making healthcare more accessible for everyone.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="doctor.html">Doctor Portal</a>
+            </div>
+        </div>
+        <p class="footer-bottom">&copy; 2025 HealthConnect. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function selectDoctor(name, specialization) {
+            localStorage.setItem("selectedDoctor", JSON.stringify({ name, specialization }));
+            window.location.href = "home.html";
+        }
+    </script>
+</body>
+</html>

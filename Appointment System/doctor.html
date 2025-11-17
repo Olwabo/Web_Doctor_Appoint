@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - HealthConnect</title>
+    <link rel="stylesheet" href="doctor.css">
+</head>
+<body>
+<div class="dashboard-container">
+    <header>
+        <h1>HealthConnect</h1>
+        <p class="subtitle">Doctor Dashboard</p>
+    </header>
+
+    <!-- Doctor Login Section -->
+    <section class="doctor-login" id="loginSection">
+        <h2>Doctor Login</h2>
+        <p class="login-hint">Use your HealthConnect credentials to access appointments</p>
+        <form id="doctorLoginForm">
+            <label for="doctorEmail">Email:</label>
+            <input type="email" id="doctorEmail" placeholder="Enter your email" required>
+
+            <label for="doctorPassword">Password:</label>
+            <input type="password" id="doctorPassword" placeholder="Enter password" required>
+
+            <button type="submit" class="btn-primary">Login</button>
+        </form>
+    </section>
+
+    <!-- Appointments Section -->
+    <section class="appointments" id="appointmentsSection" style="display:none;">
+        <h2>My Appointments</h2>
+        <table id="appointmentsTable">
+            <thead>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody id="appointmentsBody">
+                <!-- Populated dynamically -->
+            </tbody>
+        </table>
+        <button class="btn-secondary" onclick="logout()">Logout</button>
+    </section>
+</div>
+
+<script>
+    const doctors = {
+        "moyo@healthconnect.co.za": "Dr. L. Moyo",
+        "naidoo@healthconnect.co.za": "Dr. P. Naidoo",
+        "khumalo@healthconnect.co.za": "Dr. S. Khumalo",
+        "ngobeni@healthconnect.co.za": "Dr. A. Ngobeni"
+    };
+
+    document.getElementById("doctorLoginForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const email = document.getElementById("doctorEmail").value.trim();
+        const password = document.getElementById("doctorPassword").value.trim();
+
+        // Simple demo credentials
+        if (doctors[email] && password === "1234") {
+            localStorage.setItem("loggedDoctor", email);
+            showAppointments(email);
+        } else {
+            alert("Invalid login details. Please check your email and password.");
+        }
+    });
+
+    function showAppointments(email) {
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("appointmentsSection").style.display = "block";
+
+        const doctorName = doctors[email];
+        const allAppointments = JSON.parse(localStorage.getItem("appointments")) || [];
+        const doctorAppointments = allAppointments.filter(a => a.doctor === doctorName);
+
+        const tbody = document.getElementById("appointmentsBody");
+        tbody.innerHTML = "";
+
+        if (doctorAppointments.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7">No appointments yet.</td></tr>`;
+            return;
+        }
+
+        doctorAppointments.forEach(app => {
+            const row = `
+                <tr>
+                    <td>${app.customerInfo.name}</td>
+                    <td>${app.customerInfo.email}</td>
+                    <td>${app.customerInfo.phone}</td>
+                    <td>${app.service.name}</td>
+                    <td>${app.date}</td>
+                    <td>${app.time}</td>
+                    <td>${app.customerInfo.notes || "-"}</td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+    }
+
+    function logout() {
+        localStorage.removeItem("loggedDoctor");
+        window.location.reload();
+    }
+
+    // Auto-login if already logged in
+    const savedDoctor = localStorage.getItem("loggedDoctor");
+    if (savedDoctor) showAppointments(savedDoctor);
+</script>
+</body>
+</html>
